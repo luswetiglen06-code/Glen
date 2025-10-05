@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glen | Data Scientist</title>
+
+  <!-- Boxicons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary-blue: #1e40af;
+      --light-blue: #3b82f6;
+      --lighter-blue: #dbeafe;
+      --white: #ffffff;
+      --off-white: #f8fafc;
+      --text-dark: #1e293b;
+      --text-gray: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header */
+    header {
+      background: var(--white);
+      box-shadow: 0 2px 8px rgba(30, 64, 175, 0.08);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      height: 70px;
+    }
+
+    .nav .brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav .logo-img {
+      height: 40px;
+      width: auto;
+    }
+
+    .nav .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+    }
+
+    .nav .tagline {
+      font-size: 0.85rem;
+      color: var(--text-gray);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--text-dark);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--light-blue);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--light-blue);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      border: 2px solid var(--light-blue);
+      color: var(--light-blue);
+      padding: 0.6rem 1.2rem;
+      border-radius: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      background: var(--light-blue);
+      color: var(--white);
+    }
+
+    .btn.primary {
+      background: var(--light-blue);
+      color: var(--white);
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-blue);
+    }
+
+    /* Sections */
+    section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 90px 0 2rem;
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      color: var(--primary-blue);
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--off-white) 0%, var(--lighter-blue) 100%);
+    }
+
+    .hero-content {
+      text-align: center;
+      max-width: 900px;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      color: var(--primary-blue);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      color: var(--text-gray);
+      font-size: 1.2rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero-buttons a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      border-radius: 0.5rem;
+      transition: all 0.3s;
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .stat {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: 0.8rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .stat:hover {
+      transform: translateY(-5px);
+    }
+
+    .stat div:first-child {
+      color: var(--text-gray);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat div:last-child {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--primary-blue);
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: 2fr 1fr;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 0.8rem;
+      padding: 2rem;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .card h3, .card h4 {
+      color: var(--primary-blue);
+      margin-top: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h2, .card h4:first-child {
+      margin-top: 0;
+    }
+
+    ul {
+      margin-top: 0.5rem;
+      padding-left: 1.5rem;
+      color: var(--text-gray);
+    }
+
+    ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      background: var(--lighter-blue);
+      color: var(--primary-blue);
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-info p {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--text-gray);
+    }
+
+    .contact-info i {
+      color: var(--light-blue);
+      font-size: 1.2rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: var(--lighter-blue);
+      color: var(--primary-blue);
+      border-radius: 50%;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      background: var(--light-blue);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    /* Projects Section */
+    .projects-section {
+      background: var(--off-white);
+    }
+
+    .projects {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      width: 100%;
+    }
+
+    .project {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 0.8rem;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.08);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .project:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 24px rgba(30, 64, 175, 0.15);
+    }
+
+    .project h3 {
+      color: var(--primary-blue);
+      margin-bottom: 1rem;
+    }
+
+    .project p {
+      color: var(--text-gray);
+      line-height: 1.7;
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(2, 1fr);
+      width: 100%;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background: var(--off-white);
+    }
+
+    form {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border-radius: 0.5rem;
+      border: 2px solid var(--border);
+      font-size: 1rem;
+      transition: border-color 0.3s;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--light-blue);
+    }
+
+    button {
+      background: var(--light-blue);
+      color: var(--white);
+      border: none;
+      padding: 1rem 1.5rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-weight: 600;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    button:hover {
+      background: var(--primary-blue);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-blue);
+      color: var(--white);
+      padding: 1.5rem 0;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid, .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .projects {
+        grid-template-columns: 1fr;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="logo.jpeg" alt="Glen Logo" class="logo-img">
+        <div class="brand-text">
+          <div class="logo">Glen</div>
+          <div class="tagline">Data Scientist</div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <a href="resume.pdf" class="btn"><i class="bx bx-download"></i> Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Hi, I'm Glen — a Data Scientist</h1>
+        <p>I design data-driven solutions and build scalable models that turn complex data into clear business outcomes. I specialize in machine learning, data engineering, and insightful analytics.</p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn primary"><i class="bx bx-rocket"></i> View Projects</a>
+          <a href="resume.pdf" class="btn"><i class="bx bx-file"></i> Download Resume</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div>Experience</div><div>5+ years</div></div>
+          <div class="stat"><div>Focus</div><div>ML & Engineering</div></div>
+          <div class="stat"><div>Tools</div><div>Python, SQL, Cloud</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="about">
+    <div>
+      <h2>About Me</h2>
+      <div class="about-grid">
+        <div class="card">
+          <h3>Overview</h3>
+          <p>I am Glen, a Data Scientist who builds end-to-end analytic systems: ingesting, cleaning data, creating models, and deploying results so teams can make better decisions.</p>
+          <h3>Highlights</h3>
+          <ul>
+            <li>Deployed ML pipelines with cloud-managed services.</li>
+            <li>Built forecasting and anomaly detection systems.</li>
+            <li>Presented insights to executive stakeholders.</li>
+          </ul>
+          <h3>Tools & Platforms</h3>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">scikit-learn</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Airflow</span>
+            <span class="tag">Docker</span>
+            <span class="tag">AWS</span>
+            <span class="tag">Tableau</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Contact Info</h4>
+          <div class="contact-info">
+            <p><i class="bx bx-envelope"></i> luswetiglen06@gmail.com</p>
+            <p><i class="bx bx-phone"></i> +254 769506675</p>
+          </div>
+          <div class="social-links">
+            <a href="#" title="GitHub"><i class="bx bxl-github"></i></a>
+            <a href="#" title="LinkedIn"><i class="bx bxl-linkedin-square"></i></a>
+            <a href="#" title="Kaggle"><i class="bx bx-bar-chart-alt-2"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container projects-section" id="projects">
+    <div>
+      <h2>Projects</h2>
+      <div class="projects">
+        <div class="project">
+          <h3>Forecasting Engine</h3>
+          <p>Built multivariate time-series forecasting models and deployed automated retraining pipelines for continuous accuracy improvement.</p>
+        </div>
+        <div class="project">
+          <h3>Anomaly Detection</h3>
+          <p>Real-time anomaly detection for streaming metrics with alerts and dashboards to monitor system health.</p>
+        </div>
+        <div class="project">
+          <h3>Customer Segmentation</h3>
+          <p>Clustering and lifecycle modeling to inform targeted marketing campaigns and improve customer retention.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="skills">
+    <div>
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="card">
+          <h4>Machine Learning</h4>
+          <ul>
+            <li>Supervised & unsupervised learning</li>
+            <li>Deep learning & model evaluation</li>
+            <li>Feature engineering & experimentation</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Engineering & Tools</h4>
+          <ul>
+            <li>Data pipelines, orchestration, and ETL</li>
+            <li>Containerization and CI/CD</li>
+            <li>Cloud services: AWS / GCP</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container contact-section" id="contact">
+    <div>
+      <h2>Get In Touch</h2>
+      <div class="about-grid">
+        <form onsubmit="submitForm(event)" class="card">
+          <label>Name <input type="text" required /></label>
+          <label>Email <input type="email" required /></label>
+          <label>Message <textarea rows="5" required></textarea></label>
+          <button type="submit"><i class="bx bx-send"></i> Send Message</button>
+        </form>
+        <div class="card">
+          <h4>Other Ways to Reach Me</h4>
+          <div class="contact-info">
+            <p><i class="bx bx-envelope"></i> luswetiglen06@gmail.com</p>
+            <p><i class="bx bx-phone"></i> +254 769506675</p>
+          </div>
+          <div class="social-links">
+            <a href="#" title="GitHub"><i class="bx bxl-github"></i></a>
+            <a href="https://github.com/luswetiglen06-code" title="LinkedIn"><i class="bx bxl-linkedin-square"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Glen — Data Scientist
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function submitForm(e) {
+      e.preventDefault();
+      alert("Thank you for reaching out, Glen will get back to you soon!");
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
